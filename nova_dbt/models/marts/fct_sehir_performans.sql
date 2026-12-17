@@ -6,18 +6,24 @@ nufus as (
     select * from {{ ref('stg_nufus') }}
 ),
 
+tatiller as (
+    select distinct tatil_tarihi from {{ ref('stg_tatiller') }}
+),
+
 sehir_ozet as (
     select
-        sehir,
-        bolge,
-        count(distinct siparis_id) as toplam_siparis_sayisi,
-        count(distinct musteri_id) as tekil_musteri_sayisi,
-        sum(miktar) as toplam_urun_adedi,
-        round(sum(net_tutar), 2) as toplam_ciro,
-        round(sum(net_kar), 2) as toplam_kar,
-        round(avg(net_tutar), 2) as ortalama_sepet_tutari
-    from satislar
-    group by sehir, bolge
+        s.sehir,
+        s.bolge,
+        count(distinct s.siparis_id) as toplam_siparis_sayisi,
+        count(distinct case when t.tatil_tarihi is not null then s.siparis_id end) as tatil_gunu_siparis_sayisi,
+        count(distinct s.musteri_id) as tekil_musteri_sayisi,
+        sum(s.miktar) as toplam_urun_adedi,
+        round(sum(s.net_tutar), 2) as toplam_ciro,
+        round(sum(s.net_kar), 2) as toplam_kar,
+        round(avg(s.net_tutar), 2) as ortalama_sepet_tutari
+    from satislar s
+    left join tatiller t on s.siparis_tarihi = t.tatil_tarihi
+    group by s.sehir, s.bolge
 )
 
 select
@@ -27,6 +33,7 @@ select
     n.enlem,
     n.boylam,
     s.toplam_siparis_sayisi,
+    s.tatil_gunu_siparis_sayisi,
     s.tekil_musteri_sayisi,
     s.toplam_urun_adedi,
     s.toplam_ciro,

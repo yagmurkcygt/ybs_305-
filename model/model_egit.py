@@ -20,12 +20,12 @@ hedef = "toplam_kar"
 ozellik_adaylari = [
     "bolge",
     "nufus",
-    "enlem",
-    "boylam",
     "toplam_siparis_sayisi",
+    "tatil_gunu_siparis_sayisi",
     "tekil_musteri_sayisi",
     "ortalama_sepet_tutari",
 ]
+
 
 X = pd.get_dummies(df[ozellik_adaylari], columns=["bolge"], drop_first=False)
 y = df[hedef]
@@ -43,3 +43,14 @@ for ad, model in modeller.items():
     r2 = r2_score(y, tahminler)
     print(f"\n=== {ad} (5-Fold CV) ===")
     print(f"MAE: {mae:,.2f} | R2: {r2:.4f}")
+    import joblib
+
+# En iyi modeli (genelde Random Forest veya R2'si yüksek olan) tüm veriyle eğit ve kaydet
+secilen_model = RandomForestRegressor(n_estimators=100, random_state=42)
+secilen_model.fit(X, y)
+
+# Modeli ve kullandığı sütun isimlerini kaydet
+kayit_klasoru = Path("model")
+joblib.dump(secilen_model, kayit_klasoru / "model.joblib")
+joblib.dump(list(X.columns), kayit_klasoru / "ozellikler.joblib")
+print("\nModel ve ozellikler model/ klasorune kaydedildi!")
