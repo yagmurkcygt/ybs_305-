@@ -92,7 +92,7 @@ Kurulum
 **Repositoryi bilgisayara klonla. (GitHub'da bulunan proje dosyalarının bir kopyasını kendi bilgisayarına indirmek):**
 
  ```bash
- git clone \[https://github.com/yagmurkcygt/ybs\_305.git](https://github.com/yagmurkcygt/ybs\_305-.git) cd ybs\_305-```
+ git clone \[https://github.com/yagmurkcygt/ybs\_305.git](https://github.com/yagmurkcygt/ybs\_305-.git) cd ybs\_305-
 
 **Virtual Environment (sanal ortam) oluşturun: (Sanal ortam, Python projelerinde kullanılan kütüphaneleri ve paketleri birbirinden bağımsız tutmaya yarayan özel bir çalışma alanıdır.)**
 
@@ -104,7 +104,6 @@ venv\\Scripts\\activate
 pip install dbt-core dbt-duckdb
 
 **dbt proje klasörüne geçiş yapın: (Bu ifade, VS Code terminalinde dbt projenin bulunduğu klasöre gitmen anlamına geliyor.)**
-
 cd nova\_dbt
 
 **Veri hattını (Pipeline) çalıştırın ve test edin: (Veri hattını (Pipeline) çalıştırın ve test edin demek, hazırladığımız verilerin başlangıçtan sona kadar doğru şekilde işlenmesini sağlamak ve kontrollerini yapmak demektir.)**
@@ -123,19 +122,15 @@ cd nova\_dbt
 dbt debug```
 
 **Ham veri setlerini (CSV) DuckDB veritabanına yükleyin:**
-
 dbt seed
 
 **SQL dönüşüm modellerini çalıştırın:**
-
 Bash
 
 **SQL dönüşüm modellerini çalıştırın:**
-
 dbt run
 
 **Veri kalitesi testlerini gerçekleştirin:**
-
 dbt test
 
 **Görselleştirme ve Raporlama (Dashboard):**
@@ -173,12 +168,10 @@ Dashboard Görselleştirmeleri:
 Tatil Dönemi Satış Dağılımı (Pasta / Sütun Grafiği): Satışların normal günler ile Resmi Tatil, Dini Bayram, Özel Gün ve Kampanya dönemlerine göre yüzdesel dağılımı.
 Zaman Serisi ve Kategori Kırılımları: Siparişlerin tarih ve ürün kategorilerine göre değişim trendleri.
 
-
 🚀 Final Aşaması: Makine Öğrenmesi Modeli & Canlı Uygulama
-
 Bu aşamada şehir bazlı perakende satış, nüfus ve tatil verilerini birleştiren `fct_sehir_performans` tablosu kullanılarak "toplam kâr tahmini" yapan bir makine öğrenmesi modeli geliştirilmiş ve **Streamlit Community Cloud** üzerinde canlıya alınmıştır.
 
-***Canlı Uygulama Linki:**(https://xflbggp2xsdumz4hzjuqmt.streamlit.app/)
+* **Canlı Uygulama Linki:**(https://xflbggp2xsdumz4hzjuqmt.streamlit.app/)
 Kullanılan Teknolojiler: Python 3.11, dbt, DuckDB, Scikit-Learn, Pandas, Joblib, Streamlit
 Model Kartı (Model Card)
 Modelin Amacı: Şehir, nüfus, tatil sipariş oranı ve satış parametrelerine göre tahmini **toplam kârı** hesaplamak.
@@ -201,7 +194,6 @@ Algoritma Seçimi ve Performans:
 Sınırlılıklar ve Bilinen Kısıtlar: Aşırı Öğrenme (Overfitting) RiskiŞehir bazlı özet tabloda satır sayısının az olması ve `bolge` değişkenine one-hot encoding uygulanması nedeniyle eğitim seti skoru `1.0000` çıkmaktadır; ancak çapraz doğrulama (5-Fold CV R² = `0.5977`) modelin gerçek genelleme gücünü daha sağlıklı yansıtır.
 Ekstrapolasyon: Model doğrusal (Linear Regression) olduğundan, eğitim verisi aralığının çok dışındaki uç girdilerde (ör. `tatil_siparis_orani`'nın %50+ girilmesi) negatif kâr tahmini üretebilir.
 Nüfusun Etkisi: Toplam sipariş sayısı ve ortalama sepet tutarı sabit tutulduğunda ciro sabitlendiği için nüfus değişiminin kâr üzerindeki doğrudan etkisi düşüktür; nüfus etkisi dolaylı olarak sipariş hacmi üzerinden yansımaktadır.
-
 
 👩‍💻Proje Ekibi 
 Yağmur KOÇYİĞİT➡️Türkiye il bazlı nüfus veri setinin entegrasyonu, şehir bazlı performans ve kişi başı ciro metriklerinin dbt ile modellenmesi.
