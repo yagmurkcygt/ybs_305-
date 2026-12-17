@@ -34,6 +34,7 @@ select
     n.boylam,
     s.toplam_siparis_sayisi,
     s.tatil_gunu_siparis_sayisi,
+    round((s.tatil_gunu_siparis_sayisi * 100.0) / nullif(s.toplam_siparis_sayisi, 0), 2) as tatil_siparis_orani,
     s.tekil_musteri_sayisi,
     s.toplam_urun_adedi,
     s.toplam_ciro,
