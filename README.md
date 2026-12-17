@@ -1,4 +1,4 @@
-|Perakende Satış Analitiği: Demografik Nüfus ve Tatil Takvimi Entegrasyonu|
+🚀 |Perakende Satış Analitiği: Demografik Nüfus ve Tatil Takvimi Entegrasyonu|
 Proje Hakkında
 Perakende satış verilerinin Türkiye'nin şehir nüfusu ve resmi/özel takvimi ile zenginleştirildiği, dbt ve DuckDB tabanlı veri analitiği ve iş zekâsı (BI) projesidir.
 Perakende sektöründe ham satış verilerine bakmak işletmeler için sıkıntılı sonuçlar oluşturabilir. Projemiz, Türkiye'nin nüfus verileri ve tatil günlerini satış verileriyle birleştirerek, satışların bu faktörlerden nasıl etkilendiğini ve işletmelerin bu etkilenmeye göre doğru satış politikaları geliştirmesine yardımcı olmayı amaçlamaktadır.
@@ -177,3 +177,34 @@ Zaman Serisi ve Kategori Kırılımları: Siparişlerin tarih ve ürün kategori
 Proje Ekibi 
 Yağmur KOÇYİĞİT- Türkiye il bazlı nüfus veri setinin entegrasyonu, şehir bazlı performans ve kişi başı ciro metriklerinin dbt ile modellenmesi.
 Osman Buğra DELİBAŞ- Resmi, dini ve özel günleri içeren tatil takvimi veri setinin entegrasyonu, tatil dönemlerinin satış hacmine etkisinin dbt ile modellenmesi.cd perakende_projesi
+
+🚀 Final Aşaması: Makine Öğrenmesi Modeli & Canlı Uygulama
+
+Bu aşamada şehir bazlı perakende satış, nüfus ve tatil verilerini birleştiren `fct_sehir_performans` tablosu kullanılarak "toplam kâr tahmini" yapan bir makine öğrenmesi modeli geliştirilmiş ve **Streamlit Community Cloud** üzerinde canlıya alınmıştır.
+
+Canlı Uygulama Linki: https://xflbggp2xsdumz4hzjuqmt.streamlit.app/
+
+Kullanılan Teknolojiler: Python 3.11, dbt, DuckDB, Scikit-Learn, Pandas, Joblib, Streamlit
+Model Kartı (Model Card)
+Modelin Amacı: Şehir, nüfus, tatil sipariş oranı ve satış parametrelerine göre tahmini **toplam kârı** hesaplamak.
+Veri Kaynağı:DuckDB üzerindeki `fct_sehir_performans` tablosu (satışlar, Türkiye nüfus ve resmi tatil veri setlerinin dbt ile birleştirilmiş hali).
+
+Girdi Özellikleri (Features):
+  * `bolge` (Kategorik - One-Hot Encoding uygulandı)
+  * `nufus`
+  * `toplam_siparis_sayisi`
+  * `tatil_siparis_orani` *(Yüzde olarak — ham `tatil_gunu_siparis_sayisi` yerine oran olarak türetildi)*
+  * `ortalama_sepet_tutari`
+  * *Not: `tekil_musteri_sayisi` özelliği, `toplam_siparis_sayisi` ile yüksek benzerlik (çoklu doğrusal bağlantı) taşıdığı için modelden ve kullanıcı arayüzünden çıkarılmıştır.*
+Hedef Değişken (Target): `toplam_kar`
+
+Algoritma Seçimi ve Performans:
+  5-Fold Cross Validation (CV) ile **Linear Regression** (`R² = 0.5977`) ve **Random Forest Regressor** (`R² = -34.0374`) karşılaştırılmıştır.
+  Daha yüksek genelleme başarısı sağladığı için **Linear Regression** modeli seçilmiştir.
+  Eğitim Seti Metrikleri:** `R² = 1.0000`, `MAE = 0.00 TL`
+
+Sınırlılıklar ve Bilinen Kısıtlar: Aşırı Öğrenme (Overfitting) RiskiŞehir bazlı özet tabloda satır sayısının az olması ve `bolge` değişkenine one-hot encoding uygulanması nedeniyle eğitim seti skoru `1.0000` çıkmaktadır; ancak çapraz doğrulama (5-Fold CV R² = `0.5977`) modelin gerçek genelleme gücünü daha sağlıklı yansıtır.
+
+Ekstrapolasyon: Model doğrusal (Linear Regression) olduğundan, eğitim verisi aralığının çok dışındaki uç girdilerde (ör. `tatil_siparis_orani`'nın %50+ girilmesi) negatif kâr tahmini üretebilir.
+
+Nüfusun Etkisi: Toplam sipariş sayısı ve ortalama sepet tutarı sabit tutulduğunda ciro sabitlendiği için nüfus değişiminin kâr üzerindeki doğrudan etkisi düşüktür; nüfus etkisi dolaylı olarak sipariş hacmi üzerinden yansımaktadır.
