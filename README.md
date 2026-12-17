@@ -197,4 +197,10 @@ Bu aşamada şehir bazlı perakende satış, nüfus ve tatil verilerini birleşt
 ### Sınırlılıklar ve Bilinen Kısıtlar
 * **Aşırı Öğrenme (Overfitting) Riski:** Şehir bazlı özet tabloda satır sayısının az olması ve `bolge` değişkenine one-hot encoding uygulanması nedeniyle eğitim seti skoru `1.0000` çıkmaktadır; ancak çapraz doğrulama (5-Fold CV R² = `0.5977`) modelin gerçek genelleme gücünü daha sağlıklı yansıtır.
 * **Ekstrapolasyon:** Model doğrusal (Linear Regression) olduğundan, eğitim verisi aralığının çok dışındaki uç girdilerde (ör. `tatil_siparis_orani`'nın %50+ girilmesi) negatif kâr tahmini üretebilir.
-* **Nüfusun Etkisi:** Toplam sipariş sayısı ve ortalama sepet tutarı sabit tutulduğunda ciro sabitlendiği için nüfus değişiminin kâr üzerindeki doğrudan etkisi düşüktür; nüfus etkisi dolaylı olarak sipariş
+* **Nüfusun Etkisi:** Toplam sipariş sayısı ve ortalama sepet tutarı sabit tutulduğunda ciro sabitlendiği için nüfus değişiminin kâr üzerindeki doğrudan etkisi düşüktür; nüfus etkisi dolaylı olarak sipariş hacmi üzerinden yansımaktadır.
+
+---
+
+## 👩‍💻 Proje Ekibi
+* **Yağmur KOÇYİĞİT** ➡️ Türkiye il bazlı nüfus veri setinin entegrasyonu, şehir bazlı performans ve kişi başı ciro metriklerinin dbt ile modellenmesi.
+* **Osman Buğra DELİBAŞ** ➡️ Resmi, dini ve özel günleri içeren tatil takvimi veri setinin entegrasyonu, tatil dönemlerinin satış hacmine etkisinin dbt ile modellenmesi.
