@@ -87,12 +87,13 @@ perakende\_projesi/
 ├── README.md                                 # Ana proje tanıtım ve dokümantasyon dosyası
 
 └── sehir\_ve\_satis\_performans\_raporu.pbix     # Power BI görselleştirme ve rapor dosyası
-
+``` 
 Kurulum
 **Repositoryi bilgisayara klonla. (GitHub'da bulunan proje dosyalarının bir kopyasını kendi bilgisayarına indirmek):**
 
  ```bash
  git clone \[https://github.com/yagmurkcygt/ybs\_305.git](https://github.com/yagmurkcygt/ybs\_305-.git) cd ybs\_305-
+ ```
 
 **Virtual Environment (sanal ortam) oluşturun: (Sanal ortam, Python projelerinde kullanılan kütüphaneleri ve paketleri birbirinden bağımsız tutmaya yarayan özel bir çalışma alanıdır.)**
 
@@ -119,13 +120,13 @@ dbt test   # Veri kalitesi ve doğrulama testlerini kontrol ede
 
 ```bash
 cd nova\_dbt
-dbt debug```
+dbt debug
+```
 
 **Ham veri setlerini (CSV) DuckDB veritabanına yükleyin:**
 dbt seed
 
 **SQL dönüşüm modellerini çalıştırın:**
-Bash
 
 **SQL dönüşüm modellerini çalıştırın:**
 dbt run
